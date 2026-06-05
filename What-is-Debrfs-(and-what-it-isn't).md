@@ -33,8 +33,6 @@ Debrfs is meant for people who want a reproducible, readable way to build a cust
   * It does not maintain a long-lived system package database.
   * It does not manage installed applications on your host system.
 
-- **A full distro generator**. Debrfs is designed for custom Debian rootfs creation, not for creating a full desktop distribution or installer image.
-
 - **Not a container, runtime, VM hypervisor, Live USB creator, Linux distro, desktop environment, emulator, abstraction layer, or—for the record—proprietary software.**
 
 > [!NOTE]
