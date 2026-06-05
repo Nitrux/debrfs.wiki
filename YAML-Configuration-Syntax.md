@@ -87,7 +87,7 @@ Official `mmdebstrap` variant names include:
 - `standard`
 - `-`
 
-`minbase` is the small minimal rootfs most people use as a starting point. `buildd` is a minimal base plus `build-essential`. The other variants cover progressively larger package sets. This is a `mmdebstrap` concept, not a Debrfs invention. [1]
+`minbase` is the small minimal rootfs most people use as a starting point. `buildd` is a minimal base plus `build-essential`. The other variants cover progressively larger package sets. This concept is from `mmdebstrap`, not a Debrfs invention. [1]
 
 #### 1.1.2.2 Mode
 
@@ -102,7 +102,7 @@ Supported values are:
 - `fakechroot`
 - `chrootless`
 
-`unshare` is the normal unprivileged path when user namespaces are configured. `root` or `sudo` behave like the traditional rootful path. `chrootless` is a specialized mode that runs package installation outside the target chroot and should only be used when you know the package set supports it. `auto` is intentionally not exposed by Debrfs so the configuration always states the execution model directly. [1]
+`unshare` is the normal unprivileged path when user namespaces are configured. `root` or `sudo` behave like the traditional rootful path. `chrootless` is a specialized mode that runs package installation outside the target chroot and should only be used when you know the package set supports it. `auto` is intentionally not exposed by Debrfs. Hence, the configuration always states the execution model directly. [1]
 
 #### 1.1.2.3 Repositories
 
@@ -119,11 +119,11 @@ Optional entry fields:
 - `priority`
 - `components`
 
-Debian snapshots are supported by using a snapshot archive URL in `url`, for example `https://snapshot.debian.org/archive/debian/20240501T000000Z/`.
+Debian snapshots are supported by using a snapshot archive URL in `url`, for example, `https://snapshot.debian.org/archive/debian/20240501T000000Z/`.
 
 Repository values are intentionally token-safe: `url` must be a real HTTP, HTTPS, or FTP URL, `suite` must be a single release token, and each component must be a single token without whitespace or shell-sensitive characters.
 
-`priority` writes an apt preferences entry inside the chroot. Debrfs pins that repository by hostname, so it is useful for preferring one mirror or snapshot host over another. Because the pin is host-based, every repository that shares the same host shares the same priority behavior.
+`priority` writes an apt preferences entry inside the chroot. Debrfs pins that repository by hostname, so it is useful for preferring one mirror or snapshot host over another. Because the pin is host-based, every repository on the same host inherits the same priority behavior.
 
 Example:
 
@@ -140,13 +140,13 @@ repositories:
     components: [main]
 ```
 
-`signed_by` names the keyring file that apt should trust inside the chroot. `key.source` tells Debrfs where to fetch or copy that key from before `mmdebstrap` starts `apt`. If `key.source` is a URL, it must use `http`, `https`, or `ftp`, and `key.sha256` is required so the downloaded key can be verified before it is staged into the chroot. Local key paths must be relative to the YAML file directory.
+`signed_by` names the keyring file that apt should trust inside the chroot. `key.source` tells Debrfs where to fetch or copy that key from before `mmdebstrap` starts `apt`. If `key.source` is a URL, it must use `http`, `https`, or `ftp`, and `key.sha256` is required to verify the downloaded key before it is staged into the chroot. Local key paths must be relative to the YAML file directory.
 
-This keeps the repository URL, key location, and key source separate, which is easier to read than embedding apt syntax directly into the configuration.
+Thus, it keeps the repository URL, key location, and key source separate, which is easier to read than embedding apt syntax directly into the configuration.
 
-If `signed_by` is present, Debrfs generates the matching apt source line internally and stages the key into place during the setup step. If it is absent, Debrfs passes the repository URL through normally. [1]
+If `signed_by` is present, Debrfs generates the corresponding apt source line internally and stages the key during the setup step. If it is absent, Debrfs normally passes the repository URL through. [1]
 
-If you need a raw deb822 sources file, `mmdebstrap` can consume one directly, but Debrfs keeps the common repository+key workflow structured instead of making deb822 the primary configuration shape. [1]
+If you need a raw deb822 sources file, `mmdebstrap` can consume one directly, but Debrfs keeps the common repository+key workflow structured rather than making deb822 the primary configuration format. [1]
 
 #### 1.1.2.4 Architecture
 
@@ -197,9 +197,9 @@ Useful examples include:
 
 🔹`dpkg`
 
-`build.dpkg.options` is a list of raw `dpkg` options passed through to `mmdebstrap` as repeated `--dpkgopt` entries.
+`build.dpkg.options` is a list of raw `dpkg` options passed through to `mmdebstrap` as repeated `--dpkgopt` entries. 
 
-This is the place to trim files you do not want in a custom rootfs, such as docs, locales, or man pages.
+This section is where you trim files you do not want in a custom rootfs, such as docs, locales, or man pages.
 
 Common examples:
 
@@ -223,14 +223,14 @@ Common examples:
 | `allow_inline` | boolean | Second explicit opt-in for inline hook commands. |
 | `directory` | string | Points to a local folder of executable hook scripts. The path must be relative to the YAML file directory. |
 | `setup` | list | One-off hook commands run during setup. |
-| `essential` | list | One-off hook commands run after essential packages are installed. |
+| `essential` | list | One-off hook commands run after the package manager installs essential packages. |
 | `customize` | list | One-off hook commands run near the end of the build. |
 
-`mmdebstrap` will run files whose names start with stage prefixes such as `setup`, `extract`, `essential`, or `customize`. This is a good fit when you have a reusable hook set you want to keep under version control. [1]
+`mmdebstrap` will run files whose names start with stage prefixes such as `setup`, `extract`, `essential`, or `customize`. Which is a good fit when you have a reusable hook set you want to keep under version control. [1]
 
 Debrfs requires `build.hooks.trusted: true` whenever hooks are enabled, and `build.hooks.allow_inline: true` when you want inline hook commands, so the trust boundary stays explicit in the YAML. [1]
 
-Hook directories are local filesystem paths only, and they must stay inside the YAML file directory. Debrfs rejects any scheme-like value such as a URL or any path that escapes that directory. [1]
+Hook directories are local filesystem paths only and must remain within the YAML file directory. Debrfs rejects any scheme-like value, such as a URL or any path that escapes that directory. [1]
 
 Use these lists when you only need a small amount of custom logic, such as:
 

@@ -2,7 +2,7 @@
 
 Debrfs is a lightweight command-line tool for creating Debian rootfs tarballs from a declarative YAML configuration file. It uses `mmdebstrap` to assemble the filesystem, then packages the result into a compressed archive that you can inspect, move, or reuse.
 
-Debrfs is meant for people who want a reproducible, readable way to build a custom rootfs without hand-writing shell glue for every build.
+We intended Debrfs for people who want a reproducible, readable way to build a custom rootfs without hand-writing shell glue for every build.
 
 ## 1. Key Features
 
@@ -19,7 +19,7 @@ Debrfs is meant for people who want a reproducible, readable way to build a cust
 - **A declarative Debian rootfs builder** that turns a YAML configuration file into a reproducible filesystem tree and archive.
 
   * The configuration describes the build inputs and build behavior directly instead of relying on shell scripts to assemble the rootfs.
-  * Repository definitions can include separate key sources, so Debrfs can fetch and stage trust material before `apt` runs.
+  * Repository definitions can include separate key sources so that Debrfs can fetch and stage trust material before `apt` runs.
 
 - **A `mmdebstrap`-based rootfs tool** that focuses on the parts of Debian bootstrap that are useful for custom images.
 
